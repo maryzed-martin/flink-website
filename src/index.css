@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lime: #B6DD4A;
+  --color-lime-soft: #EEF5DA;
+  --color-ink: #1F1F1F;
+  --color-ink-2: #2A2A2A;
+  --color-ink-3: #3A3A3A;
+  --color-cloud: #EDEDF2;
+  --color-mist: #E3EAD3;
+  --color-plum: #491242;
+  --color-rasp: #84125A;
+  --color-grey: #5C5C63;
+  --color-paper: #FFFFFF;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: "Silkscreen", ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root {
+  --bg: #EDEDF2;
+  color-scheme: light;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--color-ink);
+  background: linear-gradient(135deg, #EDEDF2 0%, #EDEDF2 40%, #E3EAD3 100%) fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection { background: var(--color-lime); color: var(--color-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+.on-dark :focus-visible { outline-color: var(--color-lime); }
+
+/* Pressable things answer the finger. */
+.press { transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease; }
+.press:active { transform: scale(0.97); }
+
+/* The notch: the round button that sits in a bite taken out of the card corner, as in the product. */
+.notch {
+  box-shadow: 0 0 0 10px var(--notch-bg, var(--bg));
+}
+
+.pixelated { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+/* Grain sits on a fixed layer only, never on scrolling content. */
+.grain::after {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.shadow-soft { box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 30px 60px -30px rgba(31,31,31,.25), 0 10px 20px -12px rgba(31,31,31,.12); }
+.shadow-float { box-shadow: 0 40px 80px -30px rgba(31,31,31,.35), 0 12px 24px -12px rgba(31,31,31,.18); }
+
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+.floaty { animation: floaty 5s ease-in-out infinite; }
+
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty { animation: none; }
+}
+
+/* Web interface guidelines */
+a, button, input, select, label, summary { touch-action: manipulation; }
+html { -webkit-tap-highlight-color: rgba(182, 221, 74, 0.25); }
+section[id], [id="top"], [id="contact"] { scroll-margin-top: 96px; }
+select { background-color: #fff; color: var(--color-ink); }
+[role="dialog"] { overscroll-behavior: contain; }
+@media (hover: hover) and (pointer: fine) { html { overscroll-behavior-y: none; } }
+h1, h2, h3, p { text-wrap: pretty; }
+h1, h2 { text-wrap: balance; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Eyebrows: small caps label above a heading. Positive tracking because the text is small. */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* Silkscreen is drawn on an 8px grid: only multiples of 8 render crisp. */
+.font-pixel { -webkit-font-smoothing: none; }
+
+/* Soft lime wash at the top of a white card, like the profile card on the dashboard. */
+.lime-wash {
+  background-image: linear-gradient(180deg, rgba(182,221,74,0.26) 0%, rgba(182,221,74,0.08) 30%, rgba(255,255,255,0) 60%);
+}
